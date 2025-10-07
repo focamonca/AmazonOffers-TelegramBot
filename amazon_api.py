@@ -32,6 +32,8 @@ def search_items(keywords, search_index="All", item_page=1):
         SearchItemsResource.OFFERS_LISTINGS_PROMOTIONS,
         SearchItemsResource.OFFERS_LISTINGS_CONDITION,
         SearchItemsResource.OFFERS_LISTINGS_ISBUYBOXWINNER,
+        SearchItemsResource.CUSTOMERREVIEWS_COUNT,
+        SearchItemsResource.CUSTOMERREVIEWS_STARRATING,
     ]
 
     """ Forming request """
