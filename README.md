@@ -12,13 +12,29 @@ This project is a Telegram Bot connected to a Telegram Channel that check Amazon
 
 ## Requirements
 
-### SCRIPT INSTALLER
+### Quick setup with virtualenv (recommended)
 
-Now you can run the ```script.sh``` file from the terminal to install all dependencies, included paapi5 package. Open a terminal in the working directory, then type ```bash script.sh``` and launch the command. 
+The bot runs without issues on a Raspberry Pi using a Python virtual environment. From the project root run:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+cd paapi5-python-sdk
+python3 setup.py install
+cd ..
+```
+
+Whenever you want to run the bot again, activate the environment first with `source .venv/bin/activate`.
+
+### Script installer
+
+Now you can run the ```script.sh``` file from the terminal to install all dependencies, included paapi5 package. Open a terminal in the working directory, then type ```bash script.sh``` and launch the command.
 
 
 
-### MANUAL INSTALLER
+### Manual installer
 
 ### **If you used the ```script.sh``` method you can skip the following step.**
 
@@ -49,6 +65,7 @@ The project is organized like follow:
 - **consts.py**
   - **HERE YOU MUST PUT YOUR TELEGRAM API KEYS AND PARAMETERS AND YOUR AMAZON API KEYS AND PARAMETERS**
   - **THE CHANNEL_NAME SHOULD START WITH @ (for example @MyChannelName)**
+  - Configure your desired filters with `MIN_PERCENT_OFF`, `MIN_REVIEWS`, `MIN_RATING`, `PRICE_MIN` and `PRICE_MAX`
   
 
 - **amazon_api.py**
@@ -68,6 +85,7 @@ The bot is running in a while loop, you can define your favorite parameters for:
 - Pause time between messages
 - Amazon Search Categories
 - Search Keywords
+- Filtering thresholds (minimum discount, rating, reviews and price range)
 
 
 
